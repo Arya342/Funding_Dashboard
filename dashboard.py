@@ -62,11 +62,11 @@ st.markdown("""
         min-width: 120px;
     }
     
-    .kpi-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        border-color: #3b82f6;
-    }
+    # .kpi-card:hover {
+    #     transform: translateY(-4px);
+    #     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    #     border-color: #3b82f6;
+    # }
     
     .kpi-card::before {
         content: '';
