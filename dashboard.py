@@ -660,3 +660,27 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+    # --- Dashboard KPI Validation Section ---
+    print("\n--- Dashboard KPI Validation ---")
+    try:
+        invoices = pd.read_csv('funding_invoices.csv')
+        credits = pd.read_csv('funding_invoice_credit_notes.csv')
+
+        print("Funding Invoices KPIs")
+        print("Total Invoices:", len(invoices))
+        print("Total Invoice Amount:", invoices['total'].sum())
+        print("Total Amount Paid:", invoices['amount_paid'].sum())
+        print("Total Outstanding:", invoices['due_amount'].sum())
+        print("Average Invoice Amount:", invoices['total'].mean())
+
+        print("\nCredit Notes KPIs")
+        print("Total Credit Notes:", len(credits))
+        print("Total Credit Amount:", credits['Total'].sum())
+        print("Total Applied Credit:", credits['AppliedAmount'].sum())
+        print("Total Unapplied Credit:", credits['unapplied_amount'].sum())
+
+        collection_rate = (invoices['amount_paid'].sum() / invoices['total'].sum()) * 100 if invoices['total'].sum() > 0 else 0
+        print("\nCollection Rate (%):", round(collection_rate, 2))
+    except Exception as e:
+        print("Error validating dashboard KPIs:", e)
