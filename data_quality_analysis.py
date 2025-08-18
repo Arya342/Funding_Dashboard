@@ -239,4 +239,4 @@ def calculate_quality_score(df):
     return max(score, 0)
 
 if __name__ == "__main__":
-    analyze_data_quality()
+    analyze_data_quality()  
