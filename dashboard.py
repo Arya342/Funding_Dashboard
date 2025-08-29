@@ -301,17 +301,17 @@ def create_overview_charts(invoices_df, credit_notes_df, metrics):
         height=250
     )
     
-    # Monthly Invoice Trends - Compact line chart
-    invoices_df['month_year'] = invoices_df['invoice_date'].dt.to_period('M').astype(str)
-    monthly_data = invoices_df.groupby('month_year').agg({
+    # Yearly Invoice Trends - Compact line chart
+    invoices_df['year'] = invoices_df['invoice_date'].dt.year
+    yearly_data = invoices_df.groupby('year').agg({
         'total': 'sum',
         'invoice_number': 'count'
     }).reset_index()
-    
+
     fig_trends = go.Figure()
     fig_trends.add_trace(go.Scatter(
-        x=monthly_data['month_year'],
-        y=monthly_data['total'],
+        x=yearly_data['year'],
+        y=yearly_data['total'],
         mode='lines+markers',
         name='Revenue',
         line=dict(color='#3b82f6', width=3),
@@ -320,16 +320,16 @@ def create_overview_charts(invoices_df, credit_notes_df, metrics):
         fillcolor='rgba(59, 130, 246, 0.1)',
         hovertemplate='<b>%{x}</b><br>Revenue: $%{y:,.0f}<extra></extra>'
     ))
-    
+
     fig_trends.update_layout(
-        xaxis=dict(title="", tickangle=45, tickfont=dict(size=10), showgrid=False),
+        xaxis=dict(title="Year", tickangle=0, tickfont=dict(size=10), showgrid=False),
         yaxis=dict(title="Amount ($)", tickfont=dict(size=10), tickformat='$,.0f', showgrid=False),
         hovermode='x unified',
         showlegend=False,
         margin=dict(t=40, b=60, l=60, r=20),
         height=250
     )
-    
+
     return fig_payment, fig_trends
 
 def create_financial_analysis(invoices_df, credit_notes_df):
@@ -432,17 +432,17 @@ def create_credit_note_analysis(credit_notes_df):
         height=250
     )
     
-    # Monthly Credit Note Trends - Compact line chart
-    credit_notes_df['credit_month'] = credit_notes_df['Date'].dt.to_period('M').astype(str)
-    monthly_credits = credit_notes_df.groupby('credit_month').agg({
+    # Yearly Credit Note Trends - Compact line chart
+    credit_notes_df['year'] = credit_notes_df['Date'].dt.year
+    yearly_credits = credit_notes_df.groupby('year').agg({
         'Total': 'sum',
         'CreditNoteNumber': 'count'
     }).reset_index()
-    
-    fig_monthly_credits = go.Figure()
-    fig_monthly_credits.add_trace(go.Scatter(
-        x=monthly_credits['credit_month'],
-        y=monthly_credits['Total'],
+
+    fig_yearly_credits = go.Figure()
+    fig_yearly_credits.add_trace(go.Scatter(
+        x=yearly_credits['year'],
+        y=yearly_credits['Total'],
         mode='lines+markers',
         name='Credit Amount',
         line=dict(color='#10b981', width=3),
@@ -451,17 +451,17 @@ def create_credit_note_analysis(credit_notes_df):
         fillcolor='rgba(16, 185, 129, 0.1)',
         hovertemplate='<b>%{x}</b><br>Credit Amount: $%{y:,.0f}<extra></extra>'
     ))
-    
-    fig_monthly_credits.update_layout(
-        xaxis=dict(title="", tickangle=45, tickfont=dict(size=10), showgrid=False),
+
+    fig_yearly_credits.update_layout(
+        xaxis=dict(title="Year", tickangle=0, tickfont=dict(size=10), showgrid=False),
         yaxis=dict(title="Amount ($)", tickfont=dict(size=10), tickformat='$,.0f', showgrid=False),
         hovermode='x unified',
         showlegend=False,
         margin=dict(t=40, b=60, l=60, r=20),
         height=250
     )
-    
-    return fig_credit_status, fig_monthly_credits
+
+    return fig_credit_status, fig_yearly_credits
 
 def main():
     """Main dashboard function"""
